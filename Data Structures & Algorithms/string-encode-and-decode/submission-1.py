@@ -1,0 +1,20 @@
+class Solution:
+    def encode(self, strs: List[str]) -> str:
+        compiled = ""
+        for x in strs:
+            compiled += str(len(x)) + "#" + x 
+        # print(compiled)
+        return compiled     
+
+
+    def decode(self, s: str) -> List[str]:
+        decompiled = []
+        while s:
+            i = int(s[0])
+            s = s[1:]
+            if s[0] != "#":
+                break
+            decompiled.append(s[1:i+1])
+            s = s[i+1:]
+            print(s)
+        return decompiled    
